@@ -1,0 +1,1803 @@
+<div class="clean-form">
+    <!-- Main Tabs -->
+    <div class="tabs">
+        <button class="tab-button active" data-tab="part1">1. Personal Information</button>
+        <button class="tab-button" data-tab="part2">2. Data Change</button>
+    </div>
+
+    <form id="sssE4Form" class="tab-content">
+
+        <!-- Part 1: Personal Info -->
+        <div class="tab-panel active" id="part1">
+            <h4>Government ID's</h4>
+            <div class="form-group">
+                <label>SS Number (10 digits)</label>
+                <input type="text" name="ss_number" required value="0000000000">
+            </div>
+            <div class="form-group">
+                <label>Tax Identification Number (if any)</label>
+                <input type="text" name="tin">
+            </div>
+
+            <h4>Full Name</h4>
+            <div class="form-group">
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Dela Cruz" required>
+            </div>
+
+            <div class="form-group">
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Juan" required>
+            </div>
+
+            <div class="form-group">
+                <label for="middlename">Middle Name</label>
+                <input type="text" id="middlename" name="middlename" placeholder="Santos">
+            </div>
+
+            <div class="form-group">
+                <label for="suffix">Suffix</label>
+                <input type="text" id="suffix" name="suffix" placeholder="Jr.">
+            </div>
+
+            <h4>HAPPY BIRTHDAY on the input date!</h4>
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" name="dob" value="MM/DD/YYYY" required>
+            </div>
+
+
+            <h4>Address</h4>
+            <div class="form-group">
+                <label>Rm./Flr./Unit No. & Bldg. Name</label>
+                <input type="text" name="addr_unit">
+            </div>
+            <div class="form-group">
+                <label>House/Lot & Blk No.</label>
+                <input type="text" name="addr_house">
+            </div>
+            <div class="form-group">
+                <label>Street Name</label>
+                <input type="text" name="addr_street">
+            </div>
+            <div class="form-group">
+                <label>Subdivision</label>
+                <input type="text" name="addr_subdivision">
+            </div>
+            <div class="form-group">
+                <label>Barangay</label>
+                <input type="text" name="addr_barangay">
+            </div>
+            <div class="form-group">
+                <label>City/Municipality</label>
+                <input type="text" name="addr_city">
+            </div>
+            <div class="form-group">
+                <label>Province</label>
+                <input type="text" name="addr_province">
+            </div>
+            <div class="form-group">
+                <label>ZIP Code</label>
+                <input type="text" name="addr_zip">
+            </div>
+
+            <h4>Contact</h4>
+            <div class="form-group">
+                <label>Telephone Number (Area Code + Tel. No.)</label>
+                <input type="text" name="tel">
+            </div>
+            <div class="form-group">
+                <label>Mobile/Cellphone Number</label>
+                <input type="text" name="mobile">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email">
+            </div>
+
+            <h4>Foreign Address (if applicable)</h4>
+            <div class="form-group">
+                <label>Foreign Address</label>
+                <input type="text" name="foreign_address">
+            </div>
+            <div class="form-group">
+                <label>Country</label>
+                <input type="text" name="foreign_country">
+            </div>
+            <div class="form-group">
+                <label>ZIP Code</label>
+                <input type="text" name="foreign_zip">
+            </div>
+
+
+            <button type="button" class="pixel-btn" id="go_to_data_change">Go to Data Change</button>
+        </div>
+
+        <!-- Part 2: Data Change / Updating -->
+        <div class="tab-panel" id="part2">
+            <div class="accordion">
+
+                <!-- A. Change of Membership Type -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_membership_type" class="accordion-toggle">
+                        A. Change of Membership Type
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="membership_from">From</label>
+                                <select class="form-control" id="membership_from" name="membership_from">
+                                    <option>Employed</option>
+                                    <option>Voluntary</option>
+                                    <option>OFW</option>
+                                    <option>Non-Working Spouse</option>
+                                    <option>Prior Registrant</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="membership_to">To</label>
+                                <select id="membership_to" name="membership_to">
+                                    <option>Self-Employed</option>
+                                    <option>Non-Working Spouse</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="to_self_employed" style="display: block">
+                            <div class="form-group">
+                                <label>Profession/Business</label>
+                                <input type="text" name="profession">
+                            </div>
+                            <div class="form-group">
+                                <label>Year Profession/Business Started</label>
+                                <input type="number" name="year_started">
+                            </div>
+                            <div class="form-group">
+                                <label>Monthly Earnings (₱)</label>
+                                <input type="number" name="monthly_earnings">
+                            </div>
+                        </div>
+                        <div id="to_non_working_spouse" style="display: none">
+                            <div class="form-group">
+                                <label>SS No./CRN of Working Spouse</label>
+                                <input type="text" name="spouse_sss">
+                            </div>
+                            <div class="form-group">
+                                <label>Monthly Income of Working Spouse (₱)</label>
+                                <input type="number" name="spouse_income">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Correction of Name -->
+                <div class="accordion-item">
+
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_name" class="accordion-toggle">
+                        B. Correction of Name
+                    </label>
+                    <div class="accordion-body change_name_form">
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_lastname"> Last
+                                Name
+                            </label>
+                            <div class="form-subgroup" id="correction_lastname" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group ">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="lastname_from"
+                                               placeholder="From Last Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="lastname_to"
+                                               placeholder="To Last Name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_firstname"> First
+                                Name
+                            </label>
+                            <div class="form-subgroup" id="correction_firstname" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="firstname_from"
+                                               placeholder="From First Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="firstname_to"
+                                               placeholder="To First Name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_middlename"> Middle
+                                Name
+                            </label>
+                            <small class="form-text text-muted">(or change of middle initial to middle name)</small>
+                            <div class="form-subgroup" id="correction_middlename" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="middlename_from"
+                                               placeholder="From Middle Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="middlename_to"
+                                               placeholder="To Middle Name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_suffix"> Suffix
+                            </label>
+                            <small class="form-text text-muted">(e.g., "de", "dela", "delos", "del", "Ma." or "Maria")
+                                or Suffix (e.g., Jr., II or III)
+                            </small>
+                            <div class="form-subgroup" id="correction_suffix" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="suffix_from"
+                                               placeholder="From Suffix">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="suffix_to"
+                                               placeholder="To Suffix">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_simple_error">
+                                Simple Error in Spelling of Name
+                            </label>
+                            <small class="form-text text-muted"> (e.g., "i" to "e" or "u" to "o" or vice versa;
+                                inclusion/ deletion of space and special characters)</small>
+                            <div class="form-subgroup" id="correction_simple_error" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="simple_from"
+                                               placeholder="From Simple Error">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="simple_to"
+                                               placeholder="To Simple Error">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle" data-target="correction_remarriage"> Due to
+                                Re-marriage
+                            </label>
+                            <div class="form-subgroup" id="correction_remarriage" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From</label>
+                                        <input type="text" class="form-control " name="remarriage_from"
+                                               placeholder="From Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>To</label>
+                                        <input type="text" class="form-control " name="remarriage_to"
+                                               placeholder="To Name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- C. Correction of Date of Birth -->
+                <div class="accordion-item">
+
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_dob" class="accordion-toggle">
+                        C. Correction of Date of Birth
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <input type="date" name="corrected_dob">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. Correction of Sex -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_sex" class="accordion-toggle">
+                        D. Correction of Sex
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>From</label>
+                                <select name="sex_from" class="form-control">
+                                    <option value="">-- Select --</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To</label>
+                                <select name="sex_to" class="form-control">
+                                    <option value="">-- Select --</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. Change of Civil Status -->
+                <div class="accordion-item">
+
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_civil_status" class="accordion-toggle">
+                        E. Change of Civil Status
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <select name="civil_status">
+                                <option>Single to Married</option>
+                                <option>Married to Legally Separated</option>
+                                <option>Married to Widowed</option>
+                                <option>Reversion from Married to Single</option>
+                            </select>
+                        </div>
+                        <small class="d-block text-muted">(For Female members: Accomplish the FROM and TO portions, if
+                            also requesting for change of name)</small>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>From</label>
+                                <input type="text" class="form-control" name="civil_status_female_from" placeholder="">
+                            </div>
+                            <div class="form-group">
+                                <label>To</label>
+                                <input type="text" class="form-control" name="civil_status_female_to" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F. Updating of Contact Information -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_contact_info" class="accordion-toggle">
+                        F. Updating of Contact Information
+                    </label>
+
+                    <div class="accordion-body">
+                        <div class="form-group ">
+                            <label>
+                                <input type="checkbox" name="change_contact_address" >
+                                Address
+                            </label>
+                        </div>
+                        <div class="form-group ">
+                            <label>
+                                <input type="checkbox" name="change_contact_telephone" >
+                                Telephone Number
+                            </label>
+                        </div>
+                        <div class="form-group ">
+                            <label>
+                                <input type="checkbox" name="change_contact_email" >
+                                E-mail Address
+                            </label>
+                        </div>
+                        <div class="form-group ">
+                            <label>
+                                <input type="checkbox" name="change_contact_mobile" >
+                                Mobile/Cellphone Number
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G. Updating of Bank Information -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_bank" class="accordion-toggle">
+                        G. Updating of Bank Information
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle change_bank_options" data-target="bank_info_benefit_sickness">Benefits
+                                (Sickness/
+                                Maternity/Partial Disability)
+                            </label>
+                            <div class="form-subgroup" id="bank_info_benefit_sickness" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group ">
+                                        <label>Bank Name</label>
+                                        <input type="text" class="form-control" name="bank_info_benefit_sickness_bank">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Branch</label>
+                                        <input type="text" class="form-control"
+                                               name="bank_info_benefit_sickness_branch">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Account Number</label>
+                                        <input type="text" class="form-control"
+                                               name="bank_info_benefit_sickness_account_number">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle change_bank_options" data-target="bank_info_loans"> Loans
+                            </label>
+                            <div class="form-subgroup" id="bank_info_loans" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group ">
+                                        <label>Bank Name</label>
+                                        <input type="text" class="form-control" name="bank_info_loans_bank">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Branch</label>
+                                        <input type="text" class="form-control" name="bank_info_loans_branch">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Account Number</label>
+                                        <input type="text" class="form-control" name="bank_info_loans_account_number">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group reason-options">
+                            <label>
+                                <input type="checkbox" class="reason-toggle change_bank_options" data-target="bank_info_peso">PESO Fund
+                            </label>
+                            <div class="form-subgroup" id="bank_info_peso" style="display:none;">
+                                <div class="form-row">
+                                    <div class="form-group ">
+                                        <label>Bank Name</label>
+                                        <input type="text" class="form-control" name="bank_info_peso_bank">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Branch</label>
+                                        <input type="text" class="form-control" name="bank_info_peso_branch">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Account Number</label>
+                                        <input type="text" class="form-control" name="bank_info_peso_account_number">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- H. Updating of Member Record Status -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_record_status" class="accordion-toggle">
+                        H. Updating of Member Record Status (From "Temporary"
+                        to "Permanent")
+                    </label>
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <label>
+                                Please indicate submitted documents
+                                <textarea name="record_status_docs" placeholder="List submitted documents..."></textarea>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- I. Updating of Dependent(s)/Beneficiary(ies) -->
+                <div class="accordion-item">
+                    <label class="accordion-header">
+                        <input type="checkbox" name="change_beneficiary" class="accordion-toggle">
+                        I. Updating of Dependent(s)/Beneficiary(ies)
+                    </label>
+                    <div class="accordion-body" id="change_beneficiary_form">
+
+                        <!-- Beneficiary 1 -->
+                        <div class="form-group">
+                            <div class="form-row">
+                                <input type="text" name="benef1_last" placeholder="Last Name" class="form-control">
+                                <input type="text" name="benef1_first" placeholder="First Name" class="form-control">
+                                <input type="text" name="benef1_middle" placeholder="Middle Name" class="form-control">
+                                <input type="text" name="benef1_suffix" placeholder="Suffix" class="form-control">
+                            </div>
+                            <div class="form-row">
+                                <input type="date" name="benef1_dob" class="form-control">
+                                <select name="benef1_relationship" class="form-control">
+                                    <option value="">-- Relationship --</option>
+                                    <option>Spouse</option>
+                                    <option>Son</option>
+                                    <option>Daughter</option>
+                                    <option>Father</option>
+                                    <option>Mother</option>
+                                    <option>Sibling</option>
+                                    <option>Other</option>
+                                </select>
+                                <select name="benef1_action" class="form-control">
+                                    <option>New/Additional</option>
+                                    <option>Deletion</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <!-- Beneficiary 2 -->
+                        <div class="form-group">
+                            <div class="form-row">
+                                <input type="text" name="benef2_last" placeholder="Last Name" class="form-control">
+                                <input type="text" name="benef2_first" placeholder="First Name" class="form-control">
+                                <input type="text" name="benef2_middle" placeholder="Middle Name" class="form-control">
+                                <input type="text" name="benef2_suffix" placeholder="Suffix" class="form-control">
+                            </div>
+                            <div class="form-row">
+                                <input type="date" name="benef2_dob" class="form-control">
+                                <select name="benef2_relationship" class="form-control">
+                                    <option value="">-- Relationship --</option>
+                                    <option>Spouse</option>
+                                    <option>Son</option>
+                                    <option>Daughter</option>
+                                    <option>Father</option>
+                                    <option>Mother</option>
+                                    <option>Sibling</option>
+                                    <option>Other</option>
+                                </select>
+                                <select name="benef2_action" class="form-control">
+                                    <option>New/Additional</option>
+                                    <option>Deletion</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <!-- Beneficiary 3 -->
+                        <div class="form-group">
+                            <div class="form-row">
+                                <input type="text" name="benef3_last" placeholder="Last Name" class="form-control">
+                                <input type="text" name="benef3_first" placeholder="First Name" class="form-control">
+                                <input type="text" name="benef3_middle" placeholder="Middle Name" class="form-control">
+                                <input type="text" name="benef3_suffix" placeholder="Suffix" class="form-control">
+                            </div>
+                            <div class="form-row">
+                                <input type="date" name="benef3_dob" class="form-control">
+                                <select name="benef3_relationship" class="form-control">
+                                    <option value="">-- Relationship --</option>
+                                    <option>Spouse</option>
+                                    <option>Son</option>
+                                    <option>Daughter</option>
+                                    <option>Father</option>
+                                    <option>Mother</option>
+                                    <option>Sibling</option>
+                                    <option>Other</option>
+                                </select>
+                                <select name="benef3_action" class="form-control">
+                                    <option>New/Additional</option>
+                                    <option>Deletion</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+            <button type="button" class="pixel-btn" id="generate_pdf">Generate PDF</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .tabs {
+        display: flex;
+        margin-bottom: 15px;
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 10px;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        background: #f1f1f1;
+        font-weight: bold;
+        font-family: 'Press Start 2P', cursive;
+        line-height: 2em;
+        text-align: start;
+    }
+
+    .tab-button.active {
+        background: #e94560;
+        color: #fff;
+    }
+
+    .tab-panel {
+        display: none;
+    }
+
+    .tab-panel.active {
+        display: block;
+    }
+
+    #sssE4Form .form-group {
+        margin-bottom: 12px;
+        width: 100%;
+    }
+
+    #sssE4Form .form-group label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    #sssE4Form .form-group input {
+        width: 100%;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    #sssE4Form .accordion-item {
+        border: 1px solid #ccc;
+        margin-bottom: 8px;
+        border-radius: 6px;
+    }
+
+    #sssE4Form .accordion-header {
+
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        background: #f1f1f1;
+        cursor: pointer;
+        color: #1a1a2e;
+        font-weight: 400;
+    }
+
+    #sssE4Form .accordion-body {
+        display: none;
+        padding: 10px;
+    }
+
+    #sssE4Form .accordion-item.active .accordion-body {
+        display: block;
+    }
+
+    #sssE4Form .form-row {
+        display: flex;
+        gap: 20px; /* space between "From" and "To" */
+        margin-bottom: 15px;
+    }
+
+    #sssE4Form .form-group.inline {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    #sssE4Form .form-group.inline label {
+        min-width: 60px; /* ensures alignment */
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    #sssE4Form .form-group.inline select {
+        flex: 1;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: #fff;
+        font-size: 14px;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml;utf8,<svg fill='%23333' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 16px;
+    }
+
+    #sssE4Form .reason-options {
+        margin: 10px 0;
+    }
+
+    #sssE4Form .reason-options label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    #sssE4Form .reason-options label span {
+    }
+
+    #sssE4Form .reason-options label input {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    #sssE4Form .form-text {
+        margin-left: 2.5em;
+        width: 100%;
+        display: block;
+    }
+
+    #sssE4Form .form-subgroup {
+        margin-left: 2em;
+    }
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!--<script>-->
+<!--    // Helper function to draw a form field on the PDF-->
+<!--    function drawFormField(page, font, fieldName, coordinates, options = {}) {-->
+<!--        const input = document.querySelector(`input[name="${fieldName}"]`);-->
+<!--        if (!input || !input.value.trim()) return; // Skip if field doesn't exist or is empty-->
+
+<!--        // Set default options-->
+<!--        const defaults = {-->
+<!--            x: coordinates.x,-->
+<!--            y: coordinates.y,-->
+<!--            size: 10,-->
+<!--            color: PDFLib.rgb(0, 0, 0),-->
+<!--            maxWidth: 200-->
+<!--        };-->
+
+<!--        // Merge options with defaults-->
+<!--        const settings = { ...defaults, ...options };-->
+
+<!--        // Draw the text on the page-->
+<!--        page.drawText(input.value.trim(), {-->
+<!--            x: settings.x,-->
+<!--            y: settings.y,-->
+<!--            size: settings.size,-->
+<!--            font: font,-->
+<!--            color: settings.color,-->
+<!--            maxWidth: settings.maxWidth-->
+<!--        });-->
+<!--    }-->
+
+<!--    // Main PDF generation function-->
+<!--    async function generatePDF() {-->
+<!--        // Load your PDF template (replace with your actual PDF URL)-->
+<!--        const pdfUrl = 'forms/sss/E4-Member-Data-Change-Request.pdf';-->
+
+<!--        try {-->
+<!--            // Fetch the PDF template-->
+<!--            const templateBytes = await fetch(pdfUrl).then(res => res.arrayBuffer());-->
+<!--            const pdfDoc = await PDFLib.PDFDocument.load(templateBytes);-->
+
+<!--            // Get the first page of the PDF-->
+<!--            const pages = pdfDoc.getPages();-->
+<!--            const firstPage = pages[0];-->
+
+<!--            // Embed a standard font-->
+<!--            const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);-->
+
+<!--            // Define coordinates for all form fields (adjust these based on your PDF template)-->
+<!--            const fieldPositions = {-->
+<!--                // Personal Information Section-->
+<!--                ss_number: { x: 0, y: 550 },-->
+<!--                tin: { x: 100, y: 730 },-->
+<!--                lastname: { x: 100, y: 700 },-->
+<!--                firstname: { x: 100, y: 680 },-->
+<!--                middlename: { x: 100, y: 660 },-->
+<!--                suffix: { x: 100, y: 640 },-->
+<!--                dob: { x: 100, y: 620 },-->
+
+<!--                // Address Section-->
+<!--                addr_unit: { x: 100, y: 590 },-->
+<!--                addr_house: { x: 100, y: 570 },-->
+<!--                addr_street: { x: 100, y: 550 },-->
+<!--                addr_subdivision: { x: 100, y: 530 },-->
+<!--                addr_city: { x: 100, y: 510 },-->
+<!--                addr_province: { x: 100, y: 490 },-->
+<!--                addr_zip: { x: 100, y: 470 },-->
+
+<!--                // Contact Information-->
+<!--                tel: { x: 100, y: 440 },-->
+<!--                mobile: { x: 100, y: 420 },-->
+<!--                email: { x: 100, y: 400 },-->
+
+<!--                // Foreign Address (if applicable)-->
+<!--                foreign_address: { x: 100, y: 370 },-->
+<!--                foreign_country: { x: 100, y: 350 },-->
+<!--                foreign_zip: { x: 100, y: 330 }-->
+<!--            };-->
+
+<!--            // Draw all personal information fields-->
+<!--            Object.keys(fieldPositions).forEach(fieldName => {-->
+<!--                drawFormField(firstPage, font, fieldName, fieldPositions[fieldName]);-->
+<!--            });-->
+
+<!--            // Handle Data Change sections-->
+<!--            let currentY = 300; // Starting Y position for data change sections-->
+<!--            const leftMargin = 100;-->
+
+<!--            // Get all checked accordions-->
+<!--            const checkedAccordions = document.querySelectorAll('.accordion-toggle:checked');-->
+
+<!--            if (checkedAccordions.length > 0) {-->
+<!--                // Add section title-->
+<!--                firstPage.drawText('DATA CHANGE REQUESTED:', {-->
+<!--                    x: leftMargin,-->
+<!--                    y: currentY,-->
+<!--                    size: 12,-->
+<!--                    font: font,-->
+<!--                    color: PDFLib.rgb(0, 0, 0)-->
+<!--                });-->
+<!--                currentY -= 20;-->
+
+<!--                // Process each checked accordion-->
+<!--                checkedAccordions.forEach(accordion => {-->
+<!--                    const accordionItem = accordion.closest('.accordion-item');-->
+<!--                    const accordionTitle = accordionItem.querySelector('.accordion-header').textContent.trim();-->
+<!--                    const accordionBody = accordionItem.querySelector('.accordion-body');-->
+
+<!--                    // Add accordion title-->
+<!--                    firstPage.drawText(accordionTitle, {-->
+<!--                        x: leftMargin,-->
+<!--                        y: currentY,-->
+<!--                        size: 10,-->
+<!--                        font: font,-->
+<!--                        color: PDFLib.rgb(0, 0, 0)-->
+<!--                    });-->
+<!--                    currentY -= 15;-->
+
+<!--                    // Process based on accordion type-->
+<!--                    switch(accordion.name) {-->
+<!--                        case 'enable_membership_type':-->
+<!--                            // A. Change of Membership Type-->
+<!--                            currentY = processMembershipChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_name':-->
+<!--                            // B. Correction of Name-->
+<!--                            currentY = processNameCorrection(firstPage, font, accordionBody, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_dob':-->
+<!--                            // C. Correction of Date of Birth-->
+<!--                            currentY = processDOBChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_sex':-->
+<!--                            // D. Correction of Sex-->
+<!--                            currentY = processSexChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_civil_status':-->
+<!--                            // E. Change of Civil Status-->
+<!--                            currentY = processCivilStatusChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_contact_info':-->
+<!--                            // F. Updating of Contact Information-->
+<!--                            currentY = processContactInfoChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_bank':-->
+<!--                            // G. Updating of Bank Information-->
+<!--                            currentY = processBankInfoChange(firstPage, font, accordionBody, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_record_status':-->
+<!--                            // H. Updating of Member Record Status-->
+<!--                            currentY = processRecordStatusChange(firstPage, font, currentY, leftMargin);-->
+<!--                            break;-->
+
+<!--                        case 'change_beneficiary':-->
+<!--                            // I. Updating of Dependent(s)/Beneficiary(ies)-->
+<!--                            currentY = processBeneficiaryChange(firstPage, font, accordionBody, currentY, leftMargin);-->
+<!--                            break;-->
+<!--                    }-->
+
+<!--                    // Add space between sections-->
+<!--                    currentY -= 10;-->
+
+<!--                    // Check if we need a new page-->
+<!--                    if (currentY < 50) {-->
+<!--                        const newPage = pdfDoc.addPage();-->
+<!--                        currentY = 750; // Reset Y position for new page-->
+<!--                    }-->
+<!--                });-->
+<!--            }-->
+
+<!--            // Add footer with date-->
+<!--            const pageCount = pdfDoc.getPageCount();-->
+<!--            for (let i = 0; i < pageCount; i++) {-->
+<!--                const page = pdfDoc.getPage(i);-->
+<!--                page.drawText(`Generated on: ${new Date().toLocaleDateString()}`, {-->
+<!--                    x: 400,-->
+<!--                    y: 20,-->
+<!--                    size: 8,-->
+<!--                    font: font,-->
+<!--                    color: PDFLib.rgb(0.5, 0.5, 0.5)-->
+<!--                });-->
+<!--            }-->
+
+<!--            // Save the PDF-->
+<!--            const pdfDataBytes = await pdfDoc.save();-->
+<!--            const blob = new Blob([pdfDataBytes], { type: 'application/pdf' });-->
+
+<!--            // Create download link-->
+<!--            const link = document.createElement('a');-->
+<!--            link.href = URL.createObjectURL(blob);-->
+<!--            link.download = 'SSS_E4_Form.pdf';-->
+<!--            document.body.appendChild(link);-->
+<!--            link.click();-->
+<!--            document.body.removeChild(link);-->
+
+<!--        } catch (error) {-->
+<!--            console.error('Error generating PDF:', error);-->
+<!--            alert('Error generating PDF. Please check the console for details.');-->
+<!--        }-->
+<!--    }-->
+
+<!--    // Helper functions for each data change section-->
+<!--    function processMembershipChange(page, font, y, x) {-->
+<!--        const from = document.querySelector('select[name="membership_from"]').value;-->
+<!--        const to = document.querySelector('select[name="membership_to"]').value;-->
+
+<!--        page.drawText(`From: ${from}`, { x: x + 10, y, size: 9, font });-->
+<!--        page.drawText(`To: ${to}`, { x: x + 10, y: y - 12, size: 9, font });-->
+
+<!--        let newY = y - 24;-->
+
+<!--        if (to === 'Self-Employed') {-->
+<!--            const profession = document.querySelector('input[name="profession"]').value;-->
+<!--            const yearStarted = document.querySelector('input[name="year_started"]').value;-->
+
+<!--            page.drawText(`Profession: ${profession}`, { x: x + 10, y: newY, size: 9, font });-->
+<!--            page.drawText(`Year Started: ${yearStarted}`, { x: x + 10, y: newY - 12, size: 9, font });-->
+<!--            newY -= 24;-->
+<!--        } else if (to === 'Non-Working Spouse') {-->
+<!--            const spouseSss = document.querySelector('input[name="spouse_sss"]').value;-->
+<!--            const spouseIncome = document.querySelector('input[name="spouse_income"]').value;-->
+<!--            const nwsIncome = document.querySelector('input[name="nws_income"]').value;-->
+
+<!--            page.drawText(`Spouse SS No.: ${spouseSss}`, { x: x + 10, y: newY, size: 9, font });-->
+<!--            page.drawText(`Spouse Income: ₱${spouseIncome}`, { x: x + 10, y: newY - 12, size: 9, font });-->
+<!--            page.drawText(`NWS Income: ₱${nwsIncome}`, { x: x + 10, y: newY - 24, size: 9, font });-->
+<!--            newY -= 36;-->
+<!--        }-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processNameCorrection(page, font, accordionBody, y, x) {-->
+<!--        const nameOptions = accordionBody.querySelectorAll('.reason-toggle:checked');-->
+<!--        let newY = y;-->
+
+<!--        nameOptions.forEach(option => {-->
+<!--            const targetId = option.getAttribute('data-target');-->
+<!--            const targetDiv = document.getElementById(targetId);-->
+<!--            const fromInput = targetDiv.querySelector('input[name$="_from"]');-->
+<!--            const toInput = targetDiv.querySelector('input[name$="_to"]');-->
+
+<!--            if (fromInput && toInput && fromInput.value && toInput.value) {-->
+<!--                const fieldName = option.parentElement.textContent.trim();-->
+
+<!--                page.drawText(`${fieldName}:`, { x: x + 10, y: newY, size: 9, font });-->
+<!--                page.drawText(`From: ${fromInput.value}`, { x: x + 20, y: newY - 12, size: 9, font });-->
+<!--                page.drawText(`To: ${toInput.value}`, { x: x + 20, y: newY - 24, size: 9, font });-->
+
+<!--                newY -= 36; // Move down for next item-->
+<!--            }-->
+<!--        });-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processDOBChange(page, font, y, x) {-->
+<!--        const dob = document.querySelector('input[name="corrected_dob"]').value;-->
+<!--        if (dob) {-->
+<!--            page.drawText(`Corrected DOB: ${dob}`, { x: x + 10, y, size: 9, font });-->
+<!--        }-->
+<!--        return y - 20;-->
+<!--    }-->
+
+<!--    function processSexChange(page, font, y, x) {-->
+<!--        const from = document.querySelector('select[name="sex_from"]').value;-->
+<!--        const to = document.querySelector('select[name="sex_to"]').value;-->
+
+<!--        if (from && to) {-->
+<!--            page.drawText(`From: ${from}`, { x: x + 10, y, size: 9, font });-->
+<!--            page.drawText(`To: ${to}`, { x: x + 10, y: y - 12, size: 9, font });-->
+<!--        }-->
+<!--        return y - 30;-->
+<!--    }-->
+
+<!--    function processCivilStatusChange(page, font, y, x) {-->
+<!--        const status = document.querySelector('select[name="civil_status"]').value;-->
+<!--        let newY = y;-->
+
+<!--        if (status) {-->
+<!--            page.drawText(`New Status: ${status}`, { x: x + 10, y: newY, size: 9, font });-->
+<!--            newY -= 12;-->
+
+<!--            const femaleFrom = document.querySelector('input[name="civil_status_female_from"]').value;-->
+<!--            const femaleTo = document.querySelector('input[name="civil_status_female_to"]').value;-->
+
+<!--            if (femaleFrom && femaleTo) {-->
+<!--                page.drawText(`Name Change: ${femaleFrom} to ${femaleTo}`, { x: x + 10, y: newY, size: 9, font });-->
+<!--                newY -= 12;-->
+<!--            }-->
+<!--        }-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processContactInfoChange(page, font, y, x) {-->
+<!--        const contactTypes = ['address', 'tel', 'mobile', 'email'];-->
+<!--        let newY = y;-->
+
+<!--        contactTypes.forEach(type => {-->
+<!--            const from = document.querySelector(`input[name="contact_${type}_from"]`).value;-->
+<!--            const to = document.querySelector(`input[name="contact_${type}_to"]`).value;-->
+
+<!--            if (from && to) {-->
+<!--                const label = type.charAt(0).toUpperCase() + type.slice(1);-->
+<!--                page.drawText(`${label}:`, { x: x + 10, y: newY, size: 9, font });-->
+<!--                page.drawText(`From: ${from}`, { x: x + 20, y: newY - 12, size: 9, font });-->
+<!--                page.drawText(`To: ${to}`, { x: x + 20, y: newY - 24, size: 9, font });-->
+
+<!--                newY -= 36; // Move down for next item-->
+<!--            }-->
+<!--        });-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processBankInfoChange(page, font, accordionBody, y, x) {-->
+<!--        const bankOptions = accordionBody.querySelectorAll('.reason-toggle:checked');-->
+<!--        let newY = y;-->
+
+<!--        bankOptions.forEach(option => {-->
+<!--            const targetId = option.getAttribute('data-target');-->
+<!--            const targetDiv = document.getElementById(targetId);-->
+<!--            const bankName = targetDiv.querySelector('input[name$="_bank"]').value;-->
+<!--            const branch = targetDiv.querySelector('input[name$="_branch"]').value;-->
+<!--            const account = targetDiv.querySelector('input[name$="_account_number"]').value;-->
+
+<!--            if (bankName && branch && account) {-->
+<!--                const purpose = option.parentElement.textContent.trim();-->
+<!--                page.drawText(`${purpose}:`, { x: x + 10, y: newY, size: 9, font });-->
+<!--                page.drawText(`Bank: ${bankName}`, { x: x + 20, y: newY - 12, size: 9, font });-->
+<!--                page.drawText(`Branch: ${branch}`, { x: x + 20, y: newY - 24, size: 9, font });-->
+<!--                page.drawText(`Account: ${account}`, { x: x + 20, y: newY - 36, size: 9, font });-->
+
+<!--                newY -= 48; // Move down for next item-->
+<!--            }-->
+<!--        });-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processRecordStatusChange(page, font, y, x) {-->
+<!--        const docs = document.querySelector('textarea[name="record_status_docs"]').value;-->
+<!--        let newY = y;-->
+
+<!--        if (docs) {-->
+<!--            page.drawText('Submitted Documents:', { x: x + 10, y: newY, size: 9, font });-->
+<!--            newY -= 12;-->
+
+<!--            // Split long text into lines-->
+<!--            const lines = docs.split('\n');-->
+<!--            lines.forEach((line, index) => {-->
+<!--                page.drawText(line, { x: x + 20, y: newY - (index * 12), size: 9, font });-->
+<!--            });-->
+
+<!--            newY -= lines.length * 12;-->
+<!--        }-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--    function processBeneficiaryChange(page, font, accordionBody, y, x) {-->
+<!--        const beneficiaries = accordionBody.querySelectorAll('.form-group');-->
+<!--        let newY = y;-->
+
+<!--        beneficiaries.forEach((beneficiary, index) => {-->
+<!--            const lastName = beneficiary.querySelector('input[name$="_last"]').value;-->
+<!--            const firstName = beneficiary.querySelector('input[name$="_first"]').value;-->
+<!--            const middleName = beneficiary.querySelector('input[name$="_middle"]').value;-->
+<!--            const suffix = beneficiary.querySelector('input[name$="_suffix"]').value;-->
+<!--            const dob = beneficiary.querySelector('input[name$="_dob"]').value;-->
+<!--            const relationship = beneficiary.querySelector('select[name$="_relationship"]').value;-->
+<!--            const action = beneficiary.querySelector('select[name$="_action"]').value;-->
+
+<!--            if (lastName && firstName) {-->
+<!--                page.drawText(`Beneficiary ${index + 1}:`, { x: x + 10, y: newY, size: 9, font });-->
+<!--                page.drawText(`Name: ${lastName}, ${firstName} ${middleName} ${suffix}`, {-->
+<!--                    x: x + 20, y: newY - 12, size: 9, font-->
+<!--                });-->
+<!--                page.drawText(`DOB: ${dob}`, { x: x + 20, y: newY - 24, size: 9, font });-->
+<!--                page.drawText(`Relationship: ${relationship}`, { x: x + 20, y: newY - 36, size: 9, font });-->
+<!--                page.drawText(`Action: ${action}`, { x: x + 20, y: newY - 48, size: 9, font });-->
+
+<!--                newY -= 60; // Move down for next beneficiary-->
+<!--            }-->
+<!--        });-->
+
+<!--        return newY;-->
+<!--    }-->
+
+<!--</script>-->
+<script>
+    // Function to collect all form data
+    function collectFormData() {
+        const formData = {};
+
+        // Part 1: Personal Information
+        formData.ss_number =  document.querySelector('input[name="ss_number"]').value;
+        formData.tin =  document.querySelector('input[name="tin"]').value;
+        formData.lastname =  document.querySelector('input[name="lastname"]').value;
+        formData.firstname =  document.querySelector('input[name="firstname"]').value;
+        formData.middlename =  document.querySelector('input[name="middlename"]').value;
+        formData.suffix =  document.querySelector('input[name="suffix"]').value;
+        formData.dob =  document.querySelector('input[name="dob"]').value;
+        formData.addr_unit =  document.querySelector('input[name="addr_unit"]').value;
+        formData.addr_house =  document.querySelector('input[name="addr_house"]').value;
+        formData.addr_street =  document.querySelector('input[name="addr_street"]').value;
+        formData.addr_subdivision =  document.querySelector('input[name="addr_subdivision"]').value;
+        formData.addr_barangay =  document.querySelector('input[name="addr_barangay"]').value;
+        formData.addr_city =  document.querySelector('input[name="addr_city"]').value;
+        formData.addr_province =  document.querySelector('input[name="addr_province"]').value;
+        formData.addr_zip =  document.querySelector('input[name="addr_zip"]').value;
+        formData.tel =  document.querySelector('input[name="tel"]').value;
+        formData.mobile =  document.querySelector('input[name="mobile"]').value;
+        formData.email =  document.querySelector('input[name="email"]').value;
+        formData.foreign_address =  document.querySelector('input[name="foreign_address"]').value;
+        formData.foreign_country =  document.querySelector('input[name="foreign_country"]').value;
+        formData.foreign_zip =  document.querySelector('input[name="foreign_zip"]').value;
+
+        // Part 2: Data Change Options
+        const accordionToggles = document.querySelectorAll('.accordion-toggle:checked');
+
+        let formDataChange = {};
+        formDataChange['change_membership_type'] = {};
+        formDataChange['change_name'] = {};
+        formDataChange['change_dob'] = {};
+        formDataChange['change_sex'] = {};
+        formDataChange['change_civil_status'] = {};
+        formDataChange['change_contact_info'] = {};
+        formDataChange['change_bank'] = {};
+        formDataChange['change_record_status'] = {};
+        formDataChange['change_beneficiary'] = {};
+        accordionToggles.forEach(accordion => {
+
+            // Collect specific data for each section
+            if (accordion.name === 'change_membership_type') {
+                let formDataChangeForm = {};
+                formDataChangeForm['membership_from'] = document.querySelector('select[name="membership_from"]').value;
+                formDataChangeForm['membership_to'] = document.querySelector('select[name="membership_to"]').value;
+                formDataChangeForm['profession'] = document.querySelector('input[name="profession"]').value;
+                formDataChangeForm['year_started'] = document.querySelector('input[name="year_started"]').value;
+                formDataChangeForm['monthly_earnings'] = document.querySelector('input[name="monthly_earnings"]').value;
+                formDataChangeForm['spouse_sss'] = document.querySelector('input[name="spouse_sss"]').value;
+                formDataChangeForm['spouse_income'] = document.querySelector('input[name="spouse_income"]').value;
+                formDataChange[accordion.name] = formDataChangeForm;
+            }
+
+            if (accordion.name === 'change_name') {
+                const nameOptions = document.querySelectorAll('.change_name_form .reason-options');
+                nameOptions.forEach(option => {
+                    const fromInput = option.querySelector('input[name$="_from"]');
+                    const toInput = option.querySelector('input[name$="_to"]');
+                    if (fromInput && toInput) {
+                        formDataChange[accordion.name][`name_change_${fromInput.name}`] = fromInput.value;
+                        formDataChange[accordion.name][`name_change_${toInput.name}`] = toInput.value;
+                    }
+                });
+            }
+
+            if (accordion.name === 'change_dob') {
+                formDataChange[accordion.name].corrected_dob =  document.querySelector('input[name="corrected_dob"]').value;
+            }
+
+            if (accordion.name === 'change_sex') {
+                formDataChange[accordion.name].sex_from =  document.querySelector('select[name="sex_from"]').value;
+                formDataChange[accordion.name].sex_to =  document.querySelector('select[name="sex_to"]').value;
+            }
+
+            if (accordion.name === 'change_civil_status') {
+                formDataChange[accordion.name].civil_status =  document.querySelector('select[name="civil_status"]').value;
+                formDataChange[accordion.name].civil_status_female_from =  document.querySelector('input[name="civil_status_female_from"]').value;
+                formDataChange[accordion.name].civil_status_female_to =  document.querySelector('input[name="civil_status_female_to"]').value;
+            }
+
+            if (accordion.name === 'change_contact_info') {
+                formDataChange[accordion.name] = {};
+
+                const contactTypes = ['address', 'telephone', 'email', 'mobile'];
+
+                contactTypes.forEach(type => {
+                    const checkbox = document.querySelector(`input[name="change_contact_${type}"]`);
+                    if (checkbox && checkbox.checked) {
+                        formDataChange[accordion.name][type] = true;
+                    }
+                });
+            }
+
+
+            if (accordion.name === 'change_bank') {
+                const bankOptions = document.querySelectorAll('.change_bank_options:checked');
+                bankOptions.forEach(option => {
+                    const targetId = option.getAttribute('data-target');
+                    const targetDiv = document.getElementById(targetId);
+                    const bankName = targetDiv.querySelector('input[name$="_bank"]').value;
+                    const branch = targetDiv.querySelector('input[name$="_branch"]').value;
+                    const account = targetDiv.querySelector('input[name$="_account_number"]').value;
+
+                    if (bankName && branch && account) {
+                        formDataChange[accordion.name][`${targetId}_bank`] = bankName;
+                        formDataChange[accordion.name][`${targetId}_branch`] = branch;
+                        formDataChange[accordion.name][`${targetId}_account`] = account;
+                    }
+                });
+            }
+
+            if (accordion.name === 'change_record_status') {
+                formDataChange[accordion.name].record_status_docs = document.querySelector('textarea[name="record_status_docs"]').value;
+            }
+
+            if (accordion.name === 'change_beneficiary') {
+                const beneficiaries = document.querySelectorAll('#change_beneficiary_form .form-group');
+                beneficiaries.forEach((beneficiary, index) => {
+                    const lastName = beneficiary.querySelector('input[name$="_last"]').value;
+                    const firstName = beneficiary.querySelector('input[name$="_first"]').value;
+                    const middleName = beneficiary.querySelector('input[name$="_middle"]').value;
+                    const suffix = beneficiary.querySelector('input[name$="_suffix"]').value;
+                    const dob = beneficiary.querySelector('input[name$="_dob"]').value;
+                    const relationship = beneficiary.querySelector('select[name$="_relationship"]').value;
+                    const action = beneficiary.querySelector('select[name$="_action"]').value;
+
+                    if (lastName && firstName) {
+                        formDataChange[accordion.name][`beneficiary_${index}_last`] = lastName;
+                        formDataChange[accordion.name][`beneficiary_${index}_first`] = firstName;
+                        formDataChange[accordion.name][`beneficiary_${index}_middle`] = middleName;
+                        formDataChange[accordion.name][`beneficiary_${index}_suffix`] = suffix;
+                        formDataChange[accordion.name][`beneficiary_${index}_dob`] = dob;
+                        formDataChange[accordion.name][`beneficiary_${index}_relationship`] = relationship;
+                        formDataChange[accordion.name][`beneficiary_${index}_action`] = action;
+                    }
+                });
+            }
+
+        });
+        formData['data_change'] = formDataChange;
+
+
+        return formData;
+    }
+
+    // Function to submit form data to server
+    function submitFormForPDF() {
+        const formData = collectFormData();
+
+        // Show loading indicator
+        const generateBtn = document.querySelector('#generate_pdf');
+        const originalText = generateBtn.textContent;
+        generateBtn.textContent = 'Generating PDF...';
+        generateBtn.disabled = true;
+
+        fetch('http://localhost:4000/generate-pdf', {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'SSS_E4_Form.pdf';
+                document.body.appendChild(a);
+                a.click();
+
+                // Clean up
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                // Reset button
+                generateBtn.textContent = originalText;
+                generateBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error generating the PDF. Please try again.');
+
+                // Reset button
+                generateBtn.textContent = originalText;
+                generateBtn.disabled = false;
+            });
+    }
+
+    // Update event listeners
+    document.querySelector('#go_to_data_change').addEventListener('click', e => {
+        part1To2()
+    });
+    // Update the generate_pdf button event listener
+    document.querySelector('#generate_pdf').addEventListener('click', e => {
+        if (validatePart2()) {
+            submitFormForPDF();
+        }
+    });
+</script>
+<script>
+
+    document.querySelectorAll('.reason-toggle').forEach(cb => {
+        cb.addEventListener('click', () => {
+            console.log(cb.checked)
+            const target = document.getElementById(cb.dataset.target);
+            console.log(target)
+            target.style.display = cb.checked ? "block" : "none";
+        });
+    });
+    document.querySelectorAll(".accordion-header").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const item = btn.parentElement;
+            item.classList.toggle("active");
+        });
+    });
+    document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Switch active button
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Switch panels
+            const tabId = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    document.querySelector('#go_to_data_change').addEventListener('click',e=>{
+        part1To2()
+
+    });
+    const selfEmployedFields = document.getElementById("to_self_employed");
+    const nonWorkingSpouseFields = document.getElementById("to_non_working_spouse");
+    document.querySelector("select[name='membership_to']").addEventListener("change", e => {
+        selfEmployedFields.style.display = "none";
+        nonWorkingSpouseFields.style.display = "none";
+        switch (e.target.value) {
+            case "Self-Employed":
+                selfEmployedFields.style.display = "block";
+                break;
+            case "Non-Working Spouse":
+                nonWorkingSpouseFields.style.display = "block";
+                break;
+        }
+    })
+
+    document.querySelectorAll(".accordion-toggle").forEach(toggle => {
+        toggle.addEventListener("change", () => {
+            const item = toggle.closest(".accordion-item");
+            if (toggle.checked) {
+                item.classList.add("active");
+            } else {
+                item.classList.remove("active");
+            }
+        });
+    });
+    function validatePart1() {
+        const part1 = document.getElementById('part1');
+        let isValid = true;
+        let firstError = null;
+
+        // Clear previous error indicators
+        part1.querySelectorAll('.error-message').forEach(el => el.remove());
+        part1.querySelectorAll('input').forEach(el => el.classList.remove('error'));
+
+        // Validate required fields
+        const requiredFields = [
+            { name: 'ss_number', message: 'SS Number is required (10 digits)' },
+            { name: 'lastname', message: 'Last Name is required' },
+            { name: 'firstname', message: 'First Name is required' },
+            { name: 'middlename', message: 'Middle Name is required' },
+            { name: 'dob', message: 'Date of Birth is required' },
+            { name: 'mobile', message: 'Mobile required' },
+        ];
+
+        requiredFields.forEach(field => {
+            const input = part1.querySelector(`input[name="${field.name}"]`);
+            if (!input.value.trim()) {
+                isValid = false;
+                input.classList.add('error');
+                const error = document.createElement('div');
+                error.className = 'error-message';
+                error.textContent = field.message;
+                error.style.color = 'red';
+                error.style.fontSize = '0.8em';
+                error.style.marginTop = '5px';
+                input.parentNode.appendChild(error);
+
+                if (!firstError) firstError = input;
+            }
+        });
+
+        // Validate SS Number format (10 digits)
+        const ssNumber = part1.querySelector('input[name="ss_number"]');
+        if (ssNumber.value.trim() && !/^\d{10}$/.test(ssNumber.value)) {
+            isValid = false;
+            ssNumber.classList.add('error');
+            const error = document.createElement('div');
+            error.className = 'error-message';
+            error.textContent = 'SS Number must be exactly 10 digits';
+            error.style.color = 'red';
+            error.style.fontSize = '0.8em';
+            error.style.marginTop = '5px';
+            ssNumber.parentNode.appendChild(error);
+
+            if (!firstError) firstError = ssNumber;
+        }
+
+        // Validate Date of Birth format
+        const dob = part1.querySelector('input[name="dob"]');
+        if (dob.value.trim() && dob.value === 'MM/DD/YYYY') {
+            isValid = false;
+            dob.classList.add('error');
+            const error = document.createElement('div');
+            error.className = 'error-message';
+            error.textContent = 'Please enter a valid Date of Birth';
+            error.style.color = 'red';
+            error.style.fontSize = '0.8em';
+            error.style.marginTop = '5px';
+            dob.parentNode.appendChild(error);
+
+            if (!firstError) firstError = dob;
+        }
+
+        // Scroll to first error if validation fails
+        if (!isValid && firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        return isValid;
+    }
+
+    function part1To2(){
+        if (validatePart1()) {
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelector('button[data-tab="part2"]').classList.add('active');
+            const tabPart2 = document.getElementById('part2');
+            tabPart2.classList.add('active');
+            tabPart2.scrollIntoView({
+                behavior: 'smooth',
+            });
+        }
+    }
+
+    function validatePart2() {
+        const part2 = document.getElementById('part2');
+        let isValid = true;
+        let firstError = null;
+
+        // Clear previous error indicators
+        part2.querySelectorAll('.error-message').forEach(el => el.remove());
+        part2.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+
+        // Check if at least one accordion is selected
+        const checkedAccordions = part2.querySelectorAll('.accordion-toggle:checked');
+        if (checkedAccordions.length === 0) {
+            isValid = false;
+            const error = document.createElement('div');
+            error.className = 'error-message';
+            error.textContent = 'Please select at least one data change option';
+            error.style.color = 'red';
+            error.style.fontSize = '0.9em';
+            error.style.marginBottom = '15px';
+            error.style.padding = '10px';
+            error.style.backgroundColor = '#ffeeee';
+            error.style.borderRadius = '4px';
+            part2.querySelector('.accordion').prepend(error);
+
+            if (!firstError) firstError = error;
+        }
+
+        // Validate each checked accordion
+        checkedAccordions.forEach(accordion => {
+            const accordionItem = accordion.closest('.accordion-item');
+            const accordionBody = accordionItem.querySelector('.accordion-body');
+
+            // A. Change of Membership Type
+            if (accordion.name === 'change_membership_type') {
+                const fromSelect = accordionBody.querySelector('select[name="membership_from"]');
+                const toSelect = accordionBody.querySelector('select[name="membership_to"]');
+
+                if (!fromSelect.value || !toSelect.value) {
+                    isValid = false;
+                    if (!fromSelect.value) fromSelect.classList.add('error');
+                    if (!toSelect.value) toSelect.classList.add('error');
+
+                    if (!firstError) firstError = fromSelect;
+                }
+
+                // Validate based on selected "To" option
+                if (toSelect.value === 'Self-Employed') {
+                    const profession = accordionBody.querySelector('input[name="profession"]');
+                    const yearStarted = accordionBody.querySelector('input[name="year_started"]');
+
+                    if (!profession.value.trim()) {
+                        isValid = false;
+                        profession.classList.add('error');
+                        if (!firstError) firstError = profession;
+                    }
+
+                    if (!yearStarted.value.trim()) {
+                        isValid = false;
+                        yearStarted.classList.add('error');
+                        if (!firstError) firstError = yearStarted;
+                    }
+                } else if (toSelect.value === 'Non-Working Spouse') {
+                    const spouseSss = accordionBody.querySelector('input[name="spouse_sss"]');
+                    const spouseIncome = accordionBody.querySelector('input[name="spouse_income"]');
+                    const nwsIncome = accordionBody.querySelector('input[name="nws_income"]');
+
+                    if (!spouseSss.value.trim()) {
+                        isValid = false;
+                        spouseSss.classList.add('error');
+                        if (!firstError) firstError = spouseSss;
+                    }
+
+                    if (!spouseIncome.value.trim()) {
+                        isValid = false;
+                        spouseIncome.classList.add('error');
+                        if (!firstError) firstError = spouseIncome;
+                    }
+
+                    if (!nwsIncome.value.trim()) {
+                        isValid = false;
+                        nwsIncome.classList.add('error');
+                        if (!firstError) firstError = nwsIncome;
+                    }
+                }
+            }
+
+            // B. Correction of Name
+            if (accordionItem.querySelector('h4')?.textContent.includes('Correction of Name')) {
+                const nameOptions = accordionBody.querySelectorAll('.reason-toggle:checked');
+
+                if (nameOptions.length === 0) {
+                    isValid = false;
+                    const error = document.createElement('div');
+                    error.className = 'error-message';
+                    error.textContent = 'Please select at least one name correction option';
+                    error.style.color = 'red';
+                    error.style.fontSize = '0.8em';
+                    error.style.marginTop = '5px';
+                    accordionBody.appendChild(error);
+
+                    if (!firstError) firstError = error;
+                }
+
+                nameOptions.forEach(option => {
+                    const targetId = option.getAttribute('data-target');
+                    const targetDiv = document.getElementById(targetId);
+                    const fromInput = targetDiv.querySelector('input[name$="_from"]');
+                    const toInput = targetDiv.querySelector('input[name$="_to"]');
+
+                    if (!fromInput.value.trim() || !toInput.value.trim()) {
+                        isValid = false;
+                        if (!fromInput.value.trim()) fromInput.classList.add('error');
+                        if (!toInput.value.trim()) toInput.classList.add('error');
+
+                        if (!firstError) firstError = fromInput;
+                    }
+                });
+            }
+
+            // C. Correction of Date of Birth
+            if (accordionItem.querySelector('h4')?.textContent.includes('Date of Birth')) {
+                const dobInput = accordionBody.querySelector('input[name="corrected_dob"]');
+
+                if (!dobInput.value.trim()) {
+                    isValid = false;
+                    dobInput.classList.add('error');
+                    if (!firstError) firstError = dobInput;
+                }
+            }
+
+            // D. Correction of Sex
+            if (accordionItem.querySelector('h4')?.textContent.includes('Sex')) {
+                const fromSelect = accordionBody.querySelector('select[name="sex_from"]');
+                const toSelect = accordionBody.querySelector('select[name="sex_to"]');
+
+                if (!fromSelect.value || !toSelect.value) {
+                    isValid = false;
+                    if (!fromSelect.value) fromSelect.classList.add('error');
+                    if (!toSelect.value) toSelect.classList.add('error');
+
+                    if (!firstError) firstError = fromSelect;
+                }
+
+                if (fromSelect.value && toSelect.value && fromSelect.value === toSelect.value) {
+                    isValid = false;
+                    toSelect.classList.add('error');
+                    const error = document.createElement('div');
+                    error.className = 'error-message';
+                    error.textContent = 'From and To values must be different';
+                    error.style.color = 'red';
+                    error.style.fontSize = '0.8em';
+                    error.style.marginTop = '5px';
+                    toSelect.parentNode.appendChild(error);
+
+                    if (!firstError) firstError = toSelect;
+                }
+            }
+
+            // E. Change of Civil Status
+            if (accordionItem.querySelector('h4')?.textContent.includes('Civil Status')) {
+                const statusSelect = accordionBody.querySelector('select[name="civil_status"]');
+
+                if (!statusSelect.value) {
+                    isValid = false;
+                    statusSelect.classList.add('error');
+                    if (!firstError) firstError = statusSelect;
+                }
+            }
+
+            // F. Updating of Contact Information
+            if (accordionItem.querySelector('h4')?.textContent.includes('Contact Information')) {
+                const contactFields = accordionBody.querySelectorAll('.form-row');
+                let hasValidContact = false;
+
+                contactFields.forEach(row => {
+                    const fromInput = row.querySelector('input[name$="_from"]');
+                    const toInput = row.querySelector('input[name$="_to"]');
+
+                    if (fromInput.value.trim() && toInput.value.trim()) {
+                        hasValidContact = true;
+                    }
+                });
+
+                if (!hasValidContact) {
+                    isValid = false;
+                    const error = document.createElement('div');
+                    error.className = 'error-message';
+                    error.textContent = 'At least one contact information change is required';
+                    error.style.color = 'red';
+                    error.style.fontSize = '0.8em';
+                    error.style.marginTop = '5px';
+                    accordionBody.appendChild(error);
+
+                    if (!firstError) firstError = error;
+                }
+            }
+
+            // G. Updating of Bank Information
+            if (accordionItem.querySelector('h4')?.textContent.includes('Bank Information')) {
+                const bankOptions = accordionBody.querySelectorAll('.reason-toggle:checked');
+
+                if (bankOptions.length === 0) {
+                    isValid = false;
+                    const error = document.createElement('div');
+                    error.className = 'error-message';
+                    error.textContent = 'Please select at least one bank information option';
+                    error.style.color = 'red';
+                    error.style.fontSize = '0.8em';
+                    error.style.marginTop = '5px';
+                    accordionBody.appendChild(error);
+
+                    if (!firstError) firstError = error;
+                }
+
+                bankOptions.forEach(option => {
+                    const targetId = option.getAttribute('data-target');
+                    const targetDiv = document.getElementById(targetId);
+                    const bankInput = targetDiv.querySelector('input[name$="_bank"]');
+                    const branchInput = targetDiv.querySelector('input[name$="_branch"]');
+                    const accountInput = targetDiv.querySelector('input[name$="_account_number"]');
+
+                    if (!bankInput.value.trim() || !branchInput.value.trim() || !accountInput.value.trim()) {
+                        isValid = false;
+                        if (!bankInput.value.trim()) bankInput.classList.add('error');
+                        if (!branchInput.value.trim()) branchInput.classList.add('error');
+                        if (!accountInput.value.trim()) accountInput.classList.add('error');
+
+                        if (!firstError) firstError = bankInput;
+                    }
+                });
+            }
+
+            // H. Updating of Member Record Status
+            if (accordionItem.querySelector('h4')?.textContent.includes('Member Record Status')) {
+                const docsTextarea = accordionBody.querySelector('textarea[name="record_status_docs"]');
+
+                if (!docsTextarea.value.trim()) {
+                    isValid = false;
+                    docsTextarea.classList.add('error');
+                    if (!firstError) firstError = docsTextarea;
+                }
+            }
+
+            // I. Updating of Dependent(s)/Beneficiary(ies)
+            if (accordionItem.querySelector('h4')?.textContent.includes('Dependent')) {
+                const beneficiaries = accordionBody.querySelectorAll('.form-group');
+                let hasValidBeneficiary = false;
+
+                beneficiaries.forEach(beneficiary => {
+                    const lastName = beneficiary.querySelector('input[name$="_last"]');
+                    const firstName = beneficiary.querySelector('input[name$="_first"]');
+                    const dob = beneficiary.querySelector('input[name$="_dob"]');
+                    const relationship = beneficiary.querySelector('select[name$="_relationship"]');
+                    const action = beneficiary.querySelector('select[name$="_action"]');
+
+                    if (lastName.value.trim() && firstName.value.trim() && dob.value &&
+                        relationship.value && action.value) {
+                        hasValidBeneficiary = true;
+                    }
+                });
+
+                if (!hasValidBeneficiary) {
+                    isValid = false;
+                    const error = document.createElement('div');
+                    error.className = 'error-message';
+                    error.textContent = 'At least one complete beneficiary entry is required';
+                    error.style.color = 'red';
+                    error.style.fontSize = '0.8em';
+                    error.style.marginTop = '5px';
+                    accordionBody.appendChild(error);
+
+                    if (!firstError) firstError = error;
+                }
+            }
+        });
+
+        // Scroll to first error if validation fails
+        if (!isValid && firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        return isValid;
+    }
+</script>

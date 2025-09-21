@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Filer - Earl Julius Empic</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB..." type="image/svg+xml">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+    </style>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/helper.css">
+</head>
+<body>
+<header>
+    <h1>PDF FILER</h1>
+    <p class="subtitle">Free PDF Form Auto-Filler <span class="pixel-cursor"></span></p>
+</header>
+
+<div class="container">
+    <!-- Intro -->
+    <section class="section">
+        <h2>ABOUT</h2>
+        <p>
+            Welcome to <strong>PDF Filer</strong> — a free web tool where you can enter your details
+            once and they will automatically be placed in the correct positions on official forms.
+            No more manual typing, misalignment, or wasted time. I have very bad penmanship even
+            I can't read my own hand writing and so I made this. HAHAHA! 🤖
+        </p>
+    </section>
+
+    <section class="section">
+        <h1>2 steps. Lets go!</h1>
+    </section>
+
+    <!-- Forms Available -->
+    <section class="section">
+        <h2>1. SELECT A FORM</h2>
+        <p>Choose from supported forms (you're welcome to suggest)</p>
+        <div class="skills-grid">
+            <div class="skill-item form-option" data-form="forms/sss/E4-Member-Data-Change-Request.pdf"   data-template="forms/sss/sss-e4.html">
+                <h3>SSS E-4</h3><p>Member Data Change Request <br>(Updated: 2025-09-21)</p>
+            </div>
+            <a href="#contactForm" style="text-decoration: none">
+                <div class="skill-item" data-form="">
+                    <h3>....</h3><p>Suggestion a Form <br> <br></p>
+                </div>
+            </a>
+        </div>
+
+
+    </section>
+    <!-- Dynamic form container -->
+    <section class="section" id="addDetails">
+        <div class="section-header">
+            <h2>2. Add Details</h2>
+            <button class="fullscreen-toggle" data-target="addDetails">⛶</button>
+        </div>
+        <div class="warning-box">
+            ⚠️ Your information will not be stored, only used to generate your PDF. ⚠️
+        </div>
+        <div id="formContainer">
+            <p>Select a form to load the proper input fields.</p>
+        </div>
+    </section>
+
+    <!-- Suggestions -->
+    <section class="section">
+        <h2>SUGGESTIONS</h2>
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="message">MESSAGE</label>
+                <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+            </div>
+            <div class="captcha-container">
+                <div class="captcha-question" id="captchaQuestion">5 + 3 = ?</div>
+                <input type="number" id="captchaInput" class="captcha-input" placeholder="?" required>
+            </div>
+            <button type="submit" class="pixel-btn" id="submitBtn">SEND</button>
+            <div class="message" id="formMessage"></div>
+        </form>
+    </section>
+
+    <!-- Tools Used -->
+    <section class="section">
+        <h2>TOOLS USED</h2>
+        <div class="skills-grid">
+            <div class="skill-item"><h3>HTML5</h3><p>Structure</p></div>
+            <div class="skill-item"><h3>CSS3</h3><p>Retro Pixel Style</p></div>
+            <div class="skill-item"><h3>DejaVuSans</h3><p>Font</p></div>
+            <div class="skill-item"><h3>JavaScript</h3><p>Dynamic Filling</p></div>
+            <div class="skill-item"><h3>pdf-lib</h3><p>PDF Editing</p></div>
+            <div class="skill-item"><h3>Node.js</h3><p>Backend</p></div>
+            <div class="skill-item"><h3>express</h3><p>Server</p></div>
+            <div class="skill-item"><h3>multer</h3><p>Form Handling</p></div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2024 Earl Julius Empic | PDF Filer Project | Built with <span style="color:#e94560;">♥</span> in retro pixels</p>
+</footer>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    document.querySelectorAll('.fullscreen-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const section = document.getElementById(targetId);
+            section.classList.toggle('fullscreen');
+            if (section.classList.contains('fullscreen')) {
+                document.body.style.overflow = "hidden";  // disable scroll
+            } else {
+                document.body.style.overflow = "";        // restore scroll
+            }
+
+            if(window.selectedForm){
+                window.selectedForm = window.selectedForm;
+            }
+
+            // Change button icon when fullscreen
+            btn.textContent = section.classList.contains('fullscreen') ? "✖" : "⛶";
+        });
+    });
+    //// FORM SUGGESTION
+
+
+    let userIP = '';
+
+    // Try multiple IP services for redundancy
+    const ipServices = [
+        'https://api.ipify.org?format=json',
+        'https://ipapi.co/json/',
+        'https://api.myip.com'
+    ];
+
+    let currentService = 0;
+
+    function getIP() {
+        if (currentService >= ipServices.length) {
+            console.error('IP detection failed');
+            userIP = 'IP detection failed'
+            return;
+        }
+
+        $.getJSON(ipServices[currentService], function(data) {
+            // Different services return IP in different fields
+            if (data.ip) {
+                userIP = data.ip;
+            } else if (data.ip_address) {
+                userIP = data.ip_address;
+            } else {
+                // Try next service
+                currentService++;
+                getIP();
+            }
+        }).fail(function() {
+            // Try next service
+            currentService++;
+            getIP();
+        });
+    }
+
+    // Start IP detection
+    getIP();
+
+    // Generate random captcha
+    function generateCaptcha() {
+        const num1 = Math.floor(Math.random() * 10) + 1;
+        const num2 = Math.floor(Math.random() * 10) + 1;
+        const question = `${num1} + ${num2} = ?`;
+        const answer = num1 + num2;
+        document.getElementById('captchaQuestion').textContent = question;
+        return answer;
+    }
+
+    let correctCaptcha = generateCaptcha();
+
+    // Form submission using jQuery and EmailJS
+    $('#contactForm').on('submit', function(event) {
+        event.preventDefault(); // prevent reload
+
+        // Check captcha
+        const userAnswer = parseInt(document.getElementById('captchaInput').value);
+        if (userAnswer !== correctCaptcha) {
+            showMessage('Wrong captcha! Please try again.', 'error');
+            correctCaptcha = generateCaptcha();
+            document.getElementById('captchaInput').value = '';
+            return;
+        }
+
+        // Disable button and show loading
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'SENDING...';
+
+        var formData = new FormData(this);
+        formData.append('service_id', 'service_cbhmoyl');
+        formData.append('template_id', 'template_7xfllyd');
+        formData.append('user_id', 'NMfUQynxbccpCBl5l');
+
+        // Add IP address to form data
+        formData.append('ip', userIP);
+
+        $.ajax('https://api.emailjs.com/api/v1.0/email/send-form', {
+            type: 'POST',
+            data: formData,
+            contentType: false, // auto-detection
+            processData: false // no need to parse formData to string
+        }).done(function() {
+            showMessage('Message sent successfully!', 'success');
+            document.getElementById('contactForm').reset();
+            correctCaptcha = generateCaptcha();
+        }).fail(function(error) {
+            showMessage('Failed to send message. Please try again.', 'error');
+            console.log('EmailJS Error:', error);
+        }).always(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'SEND';
+        });
+    });
+    function showMessage(text, type) {
+        const formMessage = document.getElementById('formMessage');
+        formMessage.textContent = text;
+        formMessage.className = `message ${type}`;
+        formMessage.style.display = 'block';
+
+        setTimeout(() => {
+            formMessage.style.display = 'none';
+        }, 5000);
+    }
+</script>
+</body>
+</html>
